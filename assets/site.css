@@ -3,7 +3,7 @@
   font-weight: 400 700; font-display: swap;
 }
 :root {
-  --sage: #7f966c; --forest: #1b2d23; --ink: #131f18; --sand: #ecd0a2; --quiet: #4d5a51; --rule: #d3dacf;
+  --pine: #2a674f; --forest: #1b2d23; --ink: #131f18; --sand: #ecd0a2; --quiet: #4d5a51; --rule: #d3dacf;
   --gutter: max(5vw, 20px);
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -27,7 +27,7 @@ ul { list-style: none; }
   content: ""; position: absolute; inset: 0; z-index: -1; opacity: .24;
   background: url("/assets/contours.svg") center / cover;
 }
-.sage { background-color: var(--sage); color: var(--ink); --btn: var(--ink); --btn-text: #fff; }
+.pine { background-color: var(--pine); color: #fff; --btn: #f08a45; --btn-text: var(--ink); }
 .forest { background-color: var(--forest); color: #fff; --btn: var(--sand); --btn-text: var(--ink); }
 
 .bar { padding: 22px var(--gutter); }
@@ -46,11 +46,11 @@ ul { list-style: none; }
 
 /* home */
 .pair { display: grid; grid-template-columns: 1fr 1fr; min-height: min(780px, 100vh);
-  background: linear-gradient(90deg, var(--sage) 50%, var(--forest) 50%); }
-.half { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; background: none; }
+  background: linear-gradient(90deg, var(--pine) 50%, var(--forest) 50%); }
+.half { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; background: none; overflow: hidden; }
 .half > div { align-self: center; padding: 96px 0 72px var(--gutter); position: relative; z-index: 1; }
 .half > img { align-self: end; width: 112%; max-width: none; margin-left: -12%; }
-.pair + .bar, .pair .bar { position: absolute; top: 0; left: 0; color: var(--ink); }
+.pair + .bar, .pair .bar { position: absolute; top: 0; left: 0; color: #fff; }
 
 /* one person */
 .solo { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); padding: 0 var(--gutter); min-height: min(660px, calc(100vh - 90px)); }
@@ -58,6 +58,13 @@ ul { list-style: none; }
 .solo .name { font-size: clamp(52px, 8vw, 112px); }
 .solo .say { font-size: clamp(19px, 1.8vw, 23px); }
 .solo > img { align-self: end; justify-self: end; width: 100%; max-width: 560px; }
+
+.solo > .wide { width: 118%; max-width: 780px; margin-right: -8%; }
+.half > .wide { width: 128%; margin-left: -20%; }
+.note { margin-top: 10px; font-size: 18px; }
+/* Kemble's page: the land lines from the X and LinkedIn headers */
+.survey { background-color: #1c4335; }
+.survey::before { opacity: 1; background: linear-gradient(90deg, rgb(20 50 39 / .82), rgb(20 50 39 / .5) 45%, transparent 70%), url("/assets/land-lines.webp") 70% center / cover; }
 
 /* services */
 .work { padding: clamp(48px, 6vw, 88px) var(--gutter); }
@@ -83,21 +90,26 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 @media (max-width: 1100px) {
   .half { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
   .half > div { align-self: start; padding: 104px var(--gutter) 24px; }
-  .half > img { width: min(100%, 400px); margin: 0 auto; }
+  .half > img, .half > .wide { width: min(100%, 400px); margin: 0 auto; }
+  .half > .wide { width: min(118%, 520px); justify-self: center; margin-inline: -9%; }
   .list { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 700px) {
-  .pair { grid-template-columns: 1fr; background: linear-gradient(var(--sage), var(--sage)); }
+  .pair { grid-template-columns: 1fr; background: linear-gradient(var(--pine), var(--pine)); }
   .half.forest { background-color: var(--forest); position: relative; isolation: isolate; }
   .half.forest::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .24; background: url("/assets/contours.svg") 70% 60% / cover; }
   .half > div { padding: 88px var(--gutter) 16px; }
   .half.forest > div { padding-top: 48px; }
   .half > img { width: 78%; }
+
+  .half > .wide { width: 108%; margin-inline: -4%; }
   .name { font-size: 52px; }
   .solo { grid-template-columns: 1fr; min-height: 0; }
   .solo > div { padding: 28px 0 16px; }
   .solo .name { font-size: clamp(52px, 17vw, 72px); }
   .solo > img { justify-self: center; width: 84%; }
+  .solo > .wide { width: 116%; margin-inline: -8%; }
+  .survey::before { background: linear-gradient(rgb(20 50 39 / .72), rgb(20 50 39 / .6) 55%, transparent), url("/assets/land-lines.webp") 72% center / cover; }
   .lead, .list { grid-template-columns: 1fr; }
   .lead { gap: 24px; }
 }
