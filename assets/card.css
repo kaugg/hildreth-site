@@ -70,12 +70,26 @@ h2 { margin: 0 0 14px; font-size: 20px; letter-spacing: -.01em; font-weight: 600
 .list b { display: block; font-weight: 600; }
 .list span { color: var(--quiet); }
 
+/* portfolio: each thumbnail is a small card with its own painted edge */
+.gallery { margin: 0; padding: 6px 0 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 32px; }
+.tile { position: relative; }
+.tile img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 5px; background: var(--stock);
+  box-shadow: 0 6px 0 var(--edge), 0 24px 28px -20px rgb(20 25 30 / .38); transition: transform .18s ease, box-shadow .18s ease; }
+.tile h3 { margin: 22px 0 0; font-size: 17px; line-height: 1.4; font-weight: 600; }
+.tile h3 a::after { content: ""; position: absolute; inset: 0; }
+.tile p { margin: 2px 0 0; color: var(--quiet); line-height: 1.45; text-wrap: pretty; }
+.tile:has(a):hover img { transform: translateY(-4px); box-shadow: 0 10px 0 var(--edge), 0 32px 32px -20px rgb(20 25 30 / .4); }
+.soon { margin-left: 6px; padding: 2px 8px; border-radius: 3px; background: var(--ink); color: #fff; font-size: 13px; white-space: nowrap; }
+.alt-ordo { --edge: #c8553d; } .homestead-simulator { --edge: #e08a2c; } .off-grid-app { --edge: #3f5640; }
+.tropic-teacher { --edge: #e06c36; } .agrihoods { --edge: #7ba23f; } .solarpunky { --edge: #e0a417; }
+
 footer { margin-top: auto; color: var(--quiet); font-size: 15px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; padding-top: 20px; padding-bottom: 32px; }
 footer nav { display: flex; gap: 20px; }
 
 @media (max-width: 960px) {
   .cards { gap: 24px; }
+  .gallery { grid-template-columns: 1fr 1fr; gap: 36px 24px; }
   .card .name { font-size: 24px; }
   .card { font-size: 15px; }
 }
@@ -88,10 +102,13 @@ footer nav { display: flex; gap: 20px; }
   .lists { gap: 44px; padding-top: 52px; padding-bottom: 52px; }
   .actions { padding-top: 38px; }
 }
+@media (max-width: 520px) {
+  .gallery { grid-template-columns: 1fr; gap: 34px; }
+}
 @media (max-width: 380px) {
   .card .name { font-size: 21px; }
   .card { font-size: 14px; }
   .back p { font-size: 17px; }
 }
-@media (prefers-reduced-motion: reduce) { .card.link { transition: none; } .card.link:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .card.link, .tile img { transition: none; } .card.link:hover, .tile:has(a):hover img { transform: none; } }
 @media print { body { background: #fff; } .actions, .lists, footer, .top { display: none; } }
