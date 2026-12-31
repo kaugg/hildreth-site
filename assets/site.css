@@ -59,8 +59,6 @@ ul { list-style: none; }
 .solo .say { font-size: clamp(19px, 1.8vw, 23px); }
 .solo > img { align-self: end; justify-self: end; width: 100%; max-width: 560px; }
 
-.solo > .wide { width: 118%; max-width: 780px; margin-right: -8%; }
-.half > .wide { width: 128%; margin-left: -20%; }
 .note { margin-top: 10px; font-size: 18px; }
 /* Kemble's page: the land lines from the X and LinkedIn headers */
 .survey { background-color: #1c4335; }
@@ -90,8 +88,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 @media (max-width: 1100px) {
   .half { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
   .half > div { align-self: start; padding: 104px var(--gutter) 24px; }
-  .half > img, .half > .wide { width: min(100%, 400px); margin: 0 auto; }
-  .half > .wide { width: min(118%, 520px); justify-self: center; margin-inline: -9%; }
+  .half > img { width: min(100%, 400px); margin: 0 auto; }
   .list { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 700px) {
@@ -102,13 +99,11 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
   .half.forest > div { padding-top: 48px; }
   .half > img { width: 78%; }
 
-  .half > .wide { width: 108%; margin-inline: -4%; }
   .name { font-size: 52px; }
   .solo { grid-template-columns: 1fr; min-height: 0; }
   .solo > div { padding: 28px 0 16px; }
   .solo .name { font-size: clamp(52px, 17vw, 72px); }
   .solo > img { justify-self: center; width: 84%; }
-  .solo > .wide { width: 116%; margin-inline: -8%; }
   .survey::before { background: linear-gradient(rgb(20 50 39 / .72), rgb(20 50 39 / .6) 55%, transparent), url("/assets/land-lines.webp") 72% center / cover; }
   .lead, .list { grid-template-columns: 1fr; }
   .lead { gap: 24px; }
