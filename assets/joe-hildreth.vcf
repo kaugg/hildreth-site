@@ -1,0 +1,9 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Hildreth;Joe;;;
+FN:Joe Hildreth
+ORG:Alt Ordo
+TITLE:Video director
+EMAIL;TYPE=INTERNET,WORK:joe@altordo.com
+URL:https://joe.hildreth.io
+END:VCARD
