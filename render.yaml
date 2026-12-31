@@ -1,0 +1,16 @@
+# kemble.hildreth.io and joe.hildreth.io. The main page (hildreth.io) is served by GitHub Pages.
+services:
+  - type: web
+    name: hildreth-kemble-card
+    runtime: static
+    buildCommand: mkdir -p _site/assets && cp kemble/index.html _site/ && cp -r assets/. _site/assets/
+    staticPublishPath: ./_site
+    domains:
+      - kemble.hildreth.io
+  - type: web
+    name: hildreth-joe-card
+    runtime: static
+    buildCommand: mkdir -p _site/assets && cp joe/index.html _site/ && cp -r assets/. _site/assets/
+    staticPublishPath: ./_site
+    domains:
+      - joe.hildreth.io
