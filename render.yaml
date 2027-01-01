@@ -3,14 +3,32 @@ services:
   - type: web
     name: hildreth-kemble-card
     runtime: static
-    buildCommand: mkdir -p _site/assets && cp kemble/index.html _site/ && cp -r assets/. _site/assets/
+    buildCommand: mkdir -p _site/assets && cp kemble/index.html 404.html favicon.ico favicon.svg robots.txt _site/ && cp -r assets/. _site/assets/
     staticPublishPath: ./_site
+    headers: &headers
+      # Files under /assets are linked with ?v=, so raise that number when one changes.
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /*
+        name: Content-Security-Policy
+        value: default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000
     domains:
       - kemble.hildreth.io
   - type: web
     name: hildreth-joe-card
     runtime: static
-    buildCommand: mkdir -p _site/assets && cp joe/index.html _site/ && cp -r assets/. _site/assets/
+    buildCommand: mkdir -p _site/assets && cp joe/index.html 404.html favicon.ico favicon.svg robots.txt _site/ && cp -r assets/. _site/assets/
     staticPublishPath: ./_site
+    headers: *headers
     domains:
       - joe.hildreth.io

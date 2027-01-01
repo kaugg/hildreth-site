@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hildreth.io/sitemap.xml
