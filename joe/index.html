@@ -3,19 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Joe Hildreth</title>
-  <meta name="description" content="Joe Hildreth directs, films and edits video, from YouTube features to short clips, with 3D and motion graphics.">
+  <title>Joe Hildreth | Video, 3D and motion graphics</title>
+  <meta name="description" content="Joe Hildreth directs, films and edits video, from YouTube features to short clips, with 3D and motion graphics. Co-founder of Alt Ordo.">
   <link rel="canonical" href="https://joe.hildreth.io/">
   <meta name="theme-color" content="#1b2d23">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Joe Hildreth">
-  <meta property="og:description" content="Joe Hildreth directs, films and edits video, from YouTube features to short clips, with 3D and motion graphics.">
+  <meta property="og:site_name" content="Hildreth.io">
+  <meta property="og:title" content="Joe Hildreth | Video, 3D and motion graphics">
+  <meta property="og:description" content="Joe Hildreth directs, films and edits video, from YouTube features to short clips, with 3D and motion graphics. Co-founder of Alt Ordo.">
   <meta property="og:url" content="https://joe.hildreth.io/">
-  <meta property="og:image" content="https://hildreth.io/assets/og-joe.png?v=6">
+  <meta property="og:image" content="https://hildreth.io/assets/og-joe.jpg?v=7">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated portrait of Joe Hildreth">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%231b2d23'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='18' fill='%23ecd0a2' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon-joe.png?v=7">
   <link rel="preload" href="/assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=6">
+  <link rel="stylesheet" href="/assets/site.css?v=7">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://joe.hildreth.io/#me","name":"Joe Hildreth","url":"https://joe.hildreth.io/","image":"https://hildreth.io/assets/icon-joe.png","email":"mailto:joe@altordo.com","jobTitle":"Video director","affiliation":{"@type":"Organization","name":"Alt Ordo","url":"https://altordo.com/"},"knowsAbout":["Video production","3D animation","Motion graphics"]}</script>
 </head>
 <body>
   <main>
@@ -25,14 +32,24 @@
         <div>
           <h1 class="name">Joe Hildreth</h1>
           <p class="say">I direct, film and edit video, from full YouTube features to short clips.</p>
+          <p class="note">Co-founder of <a href="https://altordo.com/">Alt Ordo</a> with my brother Kemble.</p>
           <p class="links"><a href="mailto:joe@altordo.com">joe@altordo.com</a></p>
-          <a class="btn" href="/assets/joe-hildreth.vcf" download>Save contact</a>
+          <p class="acts"><a class="btn" href="/assets/joe-hildreth.vcf?v=7" download="joe-hildreth.vcf">Save contact</a> <button class="btn line" type="button" popovertarget="qr">Show QR code</button></p>
         </div>
-        <img src="/assets/joe-avatar.webp?v=6" alt="Illustrated avatar of Joe" width="1006" height="948">
+        <div class="shot"><img src="/assets/joe-avatar.webp?v=7" alt="Illustrated portrait of Joe" width="1006" height="948" fetchpriority="high"></div>
+      </div>
+      <div class="qr" id="qr" popover aria-label="QR code for joe.hildreth.io">
+        <img src="/assets/qr-joe.svg?v=7" alt="QR code that opens joe.hildreth.io" width="250" height="250">
+        <p>Point a phone camera here to open <b>joe.hildreth.io</b></p>
+        <button class="btn" type="button" popovertarget="qr" popovertargetaction="hide">Close</button>
       </div>
     </div>
+
     <section class="work">
-      <h2>What I do</h2>
+      <div class="intro">
+        <h2>What I do</h2>
+        <p>I shape how Alt Ordo looks and sounds. About 2 million people follow our videos on YouTube, Instagram, TikTok and Facebook.</p>
+      </div>
       <div class="lead">
         <div><h3>Video production</h3><p>Directing, filming and editing, from YouTube features to short clips.</p></div>
         <div><h3>3D and motion graphics</h3><p>Animated models that show how things work.</p></div>
@@ -43,10 +60,15 @@
         <li><b>Brand partnerships</b> <span>Sponsored videos, from idea to final cut</span></li>
       </ul>
     </section>
+
+    <section class="ask one" aria-labelledby="ask">
+      <h2 id="ask">Have a project in mind? Send me an email.</h2>
+      <a class="forest" href="mailto:joe@altordo.com"><span>Video, 3D and brand partnerships</span> <b>joe@altordo.com</b></a>
+    </section>
   </main>
   <footer>
     <span>Near Atlanta, Georgia and Chattanooga, Tennessee</span>
-    <nav><a href="https://kemble.hildreth.io/">Kemble’s page</a> <a href="https://hildreth.io/privacy.html">Privacy</a></nav>
+    <nav aria-label="Footer"><a href="https://kemble.hildreth.io/">Kemble’s page</a> <a href="https://hildreth.io/privacy.html">Privacy</a></nav>
   </footer>
 </body>
 </html>
